@@ -1,6 +1,9 @@
-import { Timestamp, FieldValue } from "firebase/firestore";
+import { Timestamp } from "firebase/firestore";
 
-export type Role = "admin" | "user";
+export type UserRole = "user" | "admin";
+export type CarCategory = "sedan" | "suv" | "mpv" | "hatchback" | "electric";
+export type Transmission = "automatic" | "manual";
+export type FuelType = "petrol" | "diesel" | "electric" | "hybrid";
 export type CarStatus = "active" | "maintenance" | "inactive";
 export type BookingStatus =
   | "pending"
@@ -9,81 +12,62 @@ export type BookingStatus =
   | "completed"
   | "rejected"
   | "cancelled";
-export type Transmission = "automatic" | "manual";
-export type FuelType = "gasoline" | "diesel" | "electric" | "hybrid";
-export type CarType =
-  | "sedan"
-  | "suv"
-  | "hatchback"
-  | "coupe"
-  | "convertible"
-  | "wagon"
-  | "van"
-  | "pickup";
+
 export interface UserDoc {
-  id: string; // Firebase Auth UID
+  uid: string;
   email: string;
   fullName: string;
-  phoneNumber?: string;
-  role: Role;
+  phone: string;
+  role: UserRole;
   createdAt: Timestamp;
 }
 
-export interface CarSlotDoc {
-  carId: string;
-  date: string;
-  bookingId: string;
-  userId: string;
-  createdAt: Timestamp;
-}
-
-export interface Car {
+export interface CarDoc {
   id: string;
   name: string;
   brand: string;
-  model: string;
-  year: number;
-
-  type: CarType;
+  category: CarCategory;
+  seats: number;
   transmission: Transmission;
   fuelType: FuelType;
-
-  seats: number;
-
+  plateNumber: string;
   pricePerDay: number;
-
-  licensePlate: string;
-
+  images: string[];
   description: string;
-  image: string[];
   status: CarStatus;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }
 
-export interface Booking {
-  id: string;
+export interface CarSlotDoc {
   carId: string;
+  date: string; // "YYYY-MM-DD"
+  bookingId: string;
   userId: string;
-  carSnapshot: {
-    name: string;
-    brand: string;
-    thumbnail: string[];
-    licensePlate: string;
-    cancelReason?: string;
-    cancelledBy?: Role;
-  };
+  createdAt: Timestamp;
+}
 
-  startDate: string;
-  endDate: string;
+export interface CarSnapshot {
+  name: string;
+  brand: string;
+  thumbnail: string;
+  plateNumber: string;
+}
+
+export interface BookingDoc {
+  id: string;
+  userId: string;
+  carId: string;
+  carSnapshot: CarSnapshot;
+  startDate: string; // "YYYY-MM-DD"
+  endDate: string; // "YYYY-MM-DD"
   slotDates: string[];
-
   pricePerDay: number;
   totalDays: number;
   totalPrice: number;
-
   status: BookingStatus;
-
+  cancelReason?: string;
+  cancelledBy?: UserRole;
   createdAt: Timestamp;
   updatedAt: Timestamp;
 }

@@ -17,8 +17,10 @@ const firebaseConfig = {
   messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
+
 let app: FirebaseApp;
 let auth: Auth;
+
 if (!getApps().length) {
   app = initializeApp(firebaseConfig);
   auth = initializeAuth(app, {
@@ -28,6 +30,7 @@ if (!getApps().length) {
   app = getApp();
   auth = getAuth(app);
 }
+
 export const db: Firestore = getFirestore(app);
 export const storage: FirebaseStorage = getStorage(app);
 export { app, auth };
