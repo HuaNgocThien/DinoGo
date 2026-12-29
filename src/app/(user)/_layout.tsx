@@ -16,6 +16,14 @@ export default function UserLayout() {
 
       <Stack.Protected guard={isUser}>
         <Stack.Screen
+          name="profile/info"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="profile/edit"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
           name="booking/select-date"
           options={{ title: "Chọn ngày thuê" }}
         />
