@@ -6,7 +6,7 @@ export const unstable_settings = {
 
 export default function AdminTabsLayout() {
   return (
-    <Tabs initialRouteName="dashboard">
+    <Tabs>
       <Tabs.Screen name="dashboard" options={{ title: "Tổng quan" }} />
       <Tabs.Screen name="cars" options={{ title: "Đội xe" }} />
       <Tabs.Screen name="bookings" options={{ title: "Đơn thuê" }} />
