@@ -21,5 +21,14 @@ export const registerSchema = z
     path: ["confirmPassword"],
   });
 
+export const updateProfileSchema = z.object({
+  fullName: z.string().trim().min(2, "Họ tên phải có ít nhất 2 ký tự"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{9,11}$/, "Số điện thoại phải gồm 9–11 chữ số"),
+});
+
 export type LoginFormValues = z.infer<typeof loginSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
+export type UpdateProfileFormValues = z.infer<typeof updateProfileSchema>;

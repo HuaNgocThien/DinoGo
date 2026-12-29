@@ -14,6 +14,7 @@ import Constants from "expo-constants";
 import { colors, radius, spacing } from "../constants/theme";
 
 const LOGO_SOURCE = require("../../assets/logo/1024x1024.png");
+export const APP_SLOGAN = "Tự cầm vô lăng, tự viết hành trình";
 
 export interface SplashScreenProps {
   isReady?: boolean;
@@ -152,7 +153,7 @@ export function SplashScreen({
             ]}
           >
             <Text style={styles.brandTitle}>DinoGo</Text>
-            <Text style={styles.brandSubtitle}>Thuê xe tự lái</Text>
+            <Text style={styles.brandSubtitle}>{APP_SLOGAN}</Text>
           </Animated.View>
         </View>
 
@@ -165,7 +166,7 @@ export function SplashScreen({
             style={styles.spinner}
           />
           <Text style={styles.versionText}>
-            Phiên bản {appVersion} • Trải nghiệm đẳng cấp
+            Phiên bản {appVersion} • Ứng dụng thuê xe tự lái
           </Text>
         </Animated.View>
       </SafeAreaView>
@@ -224,6 +225,7 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
     color: colors.white,
     opacity: 0.8,
+    textAlign: "center",
   },
   footer: {
     alignItems: "center",

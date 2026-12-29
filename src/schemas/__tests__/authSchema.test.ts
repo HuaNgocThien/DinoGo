@@ -1,5 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema, registerSchema } from "../authSchema";
+import {
+  loginSchema,
+  registerSchema,
+  updateProfileSchema,
+} from "../authSchema";
 
 describe("authSchema & zodResolver compatibility", () => {
   it("creates a valid zodResolver for loginSchema", () => {
@@ -30,5 +34,25 @@ describe("authSchema & zodResolver compatibility", () => {
       confirmPassword: "password456",
     });
     expect(result.success).toBe(false);
+  });
+
+  it("validates updateProfileSchema for fullName and phone", () => {
+    const valid = updateProfileSchema.safeParse({
+      fullName: "Nguyễn Văn A",
+      phone: "0901234567",
+    });
+    expect(valid.success).toBe(true);
+
+    const shortName = updateProfileSchema.safeParse({
+      fullName: "A",
+      phone: "0901234567",
+    });
+    expect(shortName.success).toBe(false);
+
+    const invalidPhone = updateProfileSchema.safeParse({
+      fullName: "Nguyễn Văn A",
+      phone: "12345",
+    });
+    expect(invalidPhone.success).toBe(false);
   });
 });
