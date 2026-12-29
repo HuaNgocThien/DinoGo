@@ -12,13 +12,14 @@ import {
   Timestamp,
   serverTimestamp,
 } from "firebase/firestore";
-import { auth, db } from "./fireBaseConfig";
+import { auth, db } from "./firebase";
 import { UserDoc } from "../types";
+
 export interface SignUpParams {
   email: string;
   password: string;
   fullName: string;
-  phoneNumber?: string;
+  phone?: string;
 }
 
 export interface SignInParams {
@@ -29,13 +30,12 @@ export interface SignInParams {
 type CreateUserPayload = Omit<UserDoc, "createdAt"> & {
   createdAt: FieldValue;
 };
-//Services Signatures
-//Sign Up
+
 export const signUp = async ({
   email,
   password,
   fullName,
-  phoneNumber,
+  phone,
 }: SignUpParams): Promise<UserDoc> => {
   const cleanEmail = email.toLowerCase().trim();
   const userCredential = await createUserWithEmailAndPassword(
@@ -46,12 +46,13 @@ export const signUp = async ({
   const firebaseUser = userCredential.user;
 
   const baseProfile = {
-    id: firebaseUser.uid,
+    uid: firebaseUser.uid,
     email: cleanEmail,
     fullName: fullName.trim(),
-    phoneNumber: phoneNumber?.trim() || "",
+    phone: phone?.trim() || "",
     role: "user" as const,
   };
+
   const payload: CreateUserPayload = {
     ...baseProfile,
     createdAt: serverTimestamp(),
@@ -70,11 +71,11 @@ export const signUp = async ({
     throw firestoreError;
   }
 };
-//Get User Profile
+
 export const getUserProfile = async (
-  userId: string,
+  uid: string,
 ): Promise<UserDoc | null> => {
-  const userDocRef = doc(db, "users", userId);
+  const userDocRef = doc(db, "users", uid);
   const docSnap = await getDoc(userDocRef);
 
   if (!docSnap.exists()) {
@@ -83,14 +84,14 @@ export const getUserProfile = async (
 
   return docSnap.data() as UserDoc;
 };
-//Sign In
+
 export const signIn = async ({
   email,
   password,
 }: SignInParams): Promise<UserDoc> => {
   const userCredential = await signInWithEmailAndPassword(
     auth,
-    email.trim(),
+    email.toLowerCase().trim(),
     password,
   );
   const userProfile = await getUserProfile(userCredential.user.uid);
@@ -99,7 +100,7 @@ export const signIn = async ({
   }
   return userProfile;
 };
-//Sign Out
+
 export const signOutUser = async (): Promise<void> => {
   await firebaseSignOut(auth);
 };
