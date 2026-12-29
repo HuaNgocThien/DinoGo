@@ -8,6 +8,7 @@ import {
   doc,
   setDoc,
   getDoc,
+  updateDoc,
   FieldValue,
   Timestamp,
   serverTimestamp,
@@ -25,6 +26,11 @@ export interface SignUpParams {
 export interface SignInParams {
   email: string;
   password: string;
+}
+
+export interface UpdateUserProfileParams {
+  fullName: string;
+  phone: string;
 }
 
 type CreateUserPayload = Omit<UserDoc, "createdAt"> & {
@@ -83,6 +89,24 @@ export const getUserProfile = async (
   }
 
   return docSnap.data() as UserDoc;
+};
+
+export const updateUserProfile = async (
+  uid: string,
+  params: UpdateUserProfileParams,
+): Promise<UpdateUserProfileParams> => {
+  const payload: UpdateUserProfileParams = {
+    fullName: params.fullName.trim(),
+    phone: params.phone.trim(),
+  };
+
+  const userDocRef = doc(db, "users", uid);
+  await updateDoc(userDocRef, {
+    fullName: payload.fullName,
+    phone: payload.phone,
+  });
+
+  return payload;
 };
 
 export const signIn = async ({
