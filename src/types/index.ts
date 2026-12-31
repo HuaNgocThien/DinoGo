@@ -1,7 +1,13 @@
 import { Timestamp } from "firebase/firestore";
 
 export type UserRole = "user" | "admin";
-export type CarCategory = "sedan" | "suv" | "mpv" | "hatchback" | "electric";
+export type CarCategory =
+  | "sedan"
+  | "suv"
+  | "cuv"
+  | "mpv"
+  | "hatchback"
+  | "electric";
 export type Transmission = "automatic" | "manual";
 export type FuelType = "petrol" | "diesel" | "electric" | "hybrid";
 export type CarStatus = "active" | "maintenance" | "inactive";
@@ -26,6 +32,8 @@ export interface CarDoc {
   id: string;
   name: string;
   brand: string;
+  year: number;
+  branch: string;
   category: CarCategory;
   seats: number;
   transmission: Transmission;

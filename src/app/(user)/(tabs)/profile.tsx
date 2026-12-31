@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
+import { ConfirmDialog } from "../../../components";
 import { colors, radius, spacing } from "../../../constants/theme";
 import { signOutUser } from "../../../services/authService";
 import { useAuthStore } from "../../../stores/useAuthStore";
@@ -77,6 +78,7 @@ function MenuRow({
 export default function UserProfileScreen() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   const handleComingSoon = (featureName: string) => {
@@ -103,7 +105,9 @@ export default function UserProfileScreen() {
 
     try {
       await signOutUser();
+      setShowLogoutDialog(false);
     } catch (error) {
+      setShowLogoutDialog(false);
       Alert.alert("Không thể đăng xuất", getAuthErrorMessage(error));
     } finally {
       setIsSigningOut(false);
@@ -112,14 +116,7 @@ export default function UserProfileScreen() {
 
   const handleSignOutPress = () => {
     if (isSigningOut) return;
-    Alert.alert("Đăng xuất", "Bạn có chắc chắn muốn đăng xuất khỏi DinoGo?", [
-      { text: "Hủy", style: "cancel" },
-      {
-        text: "Đăng xuất",
-        style: "destructive",
-        onPress: () => void executeSignOut(),
-      },
-    ]);
+    setShowLogoutDialog(true);
   };
 
   if (!user) {
@@ -251,6 +248,19 @@ export default function UserProfileScreen() {
           </View>
         </View>
       </ScrollView>
+
+      <ConfirmDialog
+        visible={showLogoutDialog}
+        icon="log-out"
+        title="Đăng xuất?"
+        description="Bạn cần đăng nhập lại để xem và quản lý các chuyến đi của mình."
+        cancelLabel="Ở lại"
+        confirmLabel="Đăng xuất"
+        destructive
+        loading={isSigningOut}
+        onCancel={() => setShowLogoutDialog(false)}
+        onConfirm={() => void executeSignOut()}
+      />
     </SafeAreaView>
   );
 }
