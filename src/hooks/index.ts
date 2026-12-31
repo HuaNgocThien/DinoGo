@@ -1,2 +1,9 @@
-// TODO (Phase 3): Implement TanStack Query hooks (useCars, useCarDetail, useBookings, ...).
-export {};
+export {
+  carKeys,
+  useActiveCars,
+  useAllCars,
+  useCarDetail,
+  useCreateCar,
+  useUpdateCar,
+  useUpdateCarStatus,
+} from "./useCars";
